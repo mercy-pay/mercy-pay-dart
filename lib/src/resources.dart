@@ -54,6 +54,7 @@ class FeesResource extends _Resource {
   /// - `currency` (String, obligatoire)
   /// - `payment_method` ('mobile_money' | 'card', obligatoire)
   /// - `country` (String)
+  /// - `provider` (String)
   Future<Map<String, dynamic>> quote({Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'fees/quote', params, idempotencyKey);
 }
 
@@ -79,6 +80,7 @@ class CheckoutSessionsResource extends _Resource {
   /// - `success_url` (String)
   /// - `cancel_url` (String)
   /// - `payment_method_types` (List)
+  /// - `preferred_payment_method` ('mobile_money' | 'card')
   /// - `allowed_countries` (List)
   /// - `ui_mode` ('hosted' | 'embedded')
   /// - `metadata` (Map)
@@ -208,7 +210,8 @@ class WalletTransfersResource extends _Resource {
   ///
   /// Paramètres :
   /// - `from_wallet` (String, obligatoire)
-  /// - `to_wallet` (String, obligatoire)
+  /// - `to_wallet` (String)
+  /// - `to_provider` (String)
   /// - `amount` (int, obligatoire)
   Future<Map<String, dynamic>> create({Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'wallet_transfers', params, idempotencyKey);
 }
@@ -224,6 +227,10 @@ class PayoutsResource extends _Resource {
   /// - `destination_id` (String)
   /// - `destination` (Map)
   /// - `metadata` (Map)
+  /// - `client_reference` (String)
+  /// - `sender` (Map)
+  /// - `recipient` (Map)
+  /// - `purpose` (String)
   Future<Map<String, dynamic>> create({Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'payouts', params, idempotencyKey);
 
   /// Lister les retraits. GET /api/v1/payouts
@@ -244,6 +251,45 @@ class PayoutsResource extends _Resource {
   Future<Map<String, dynamic>> retrieve(String id, [Map<String, Object?> params = const {}]) => _object('GET', 'payouts/${Uri.encodeComponent(id)}', params);
 }
 
+class TopUpsResource extends _Resource {
+  TopUpsResource(super.client);
+
+  /// Recharger le solde. POST /api/v1/top_ups
+  ///
+  /// Paramètres :
+  /// - `country` (String, obligatoire)
+  /// - `provider` (String, obligatoire)
+  /// - `amount` (int, obligatoire)
+  /// - `return_url` (String)
+  Future<Map<String, dynamic>> create({Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'top_ups', params, idempotencyKey);
+
+  /// Lister les rechargements. GET /api/v1/top_ups
+  ///
+  /// Paramètres :
+  /// - `limit` (int)
+  /// - `starting_after` (String)
+  /// - `ending_before` (String)
+  /// - `created[gte]` (String)
+  /// - `created[lte]` (String)
+  Future<Page> list([Map<String, Object?> params = const {}]) => _list('top_ups', params);
+
+  /// Lire un rechargement. GET /api/v1/top_ups/{id}
+  Future<Map<String, dynamic>> retrieve(String id, [Map<String, Object?> params = const {}]) => _object('GET', 'top_ups/${Uri.encodeComponent(id)}', params);
+}
+
+class PayoutBatchesResource extends _Resource {
+  PayoutBatchesResource(super.client);
+
+  /// Demander des retraits en lot. POST /api/v1/payout_batches
+  ///
+  /// Paramètres :
+  /// - `payouts` (List, obligatoire)
+  Future<Map<String, dynamic>> create({Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'payout_batches', params, idempotencyKey);
+
+  /// Lire un lot de retraits. GET /api/v1/payout_batches/{id}
+  Future<Map<String, dynamic>> retrieve(String id, [Map<String, Object?> params = const {}]) => _object('GET', 'payout_batches/${Uri.encodeComponent(id)}', params);
+}
+
 class PaymentLinksResource extends _Resource {
   PaymentLinksResource(super.client);
 
@@ -251,6 +297,7 @@ class PaymentLinksResource extends _Resource {
   ///
   /// Paramètres :
   /// - `title` (String, obligatoire)
+  /// - `slug` (String)
   /// - `description` (String)
   /// - `pricing_mode` ('fixed' | 'flexible' | 'options' | 'cart')
   /// - `amount` (int)
@@ -292,6 +339,7 @@ class PaymentLinksResource extends _Resource {
   ///
   /// Paramètres :
   /// - `title` (String)
+  /// - `slug` (String)
   /// - `description` (String)
   /// - `pricing_mode` ('fixed' | 'flexible' | 'options' | 'cart')
   /// - `amount` (int)
@@ -326,6 +374,12 @@ class PaymentLinksResource extends _Resource {
   /// - `created[gte]` (String)
   /// - `created[lte]` (String)
   Future<Page> payments(String id, [Map<String, Object?> params = const {}]) => _list('payment_links/${Uri.encodeComponent(id)}/payments', params);
+
+  /// Désarchiver un lien. POST /api/v1/payment_links/{id}/unarchive
+  Future<Map<String, dynamic>> unarchive(String id, {Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'payment_links/${Uri.encodeComponent(id)}/unarchive', params, idempotencyKey);
+
+  /// Dupliquer un lien. POST /api/v1/payment_links/{id}/duplicate
+  Future<Map<String, dynamic>> duplicate(String id, {Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'payment_links/${Uri.encodeComponent(id)}/duplicate', params, idempotencyKey);
 }
 
 class PlansResource extends _Resource {
@@ -646,7 +700,7 @@ class TestHelpersResource extends _Resource {
   /// Déclencher un événement de test. POST /api/v1/test_helpers/events
   ///
   /// Paramètres :
-  /// - `type` ('payment.succeeded' | 'payment.failed' | 'payment.refunded' | 'payment.disputed' | 'payment.dispute_closed' | 'refund.succeeded' | 'refund.failed' | 'refund.canceled' | 'payout.paid' | 'payout.failed' | 'payout.canceled' | 'subscription.created' | 'subscription.updated' | 'subscription.past_due' | 'subscription.unpaid' | 'subscription.paused' | 'subscription.resumed' | 'subscription.canceled' | 'invoice.created' | 'invoice.upcoming' | 'invoice.paid' | 'invoice.canceled' | 'invoice.payment_failed' | 'checkout_session.completed' | 'provider_status.changed' | 'account.updated', obligatoire)
+  /// - `type` ('payment.succeeded' | 'payment.failed' | 'payment.refunded' | 'payment.disputed' | 'payment.dispute_closed' | 'refund.succeeded' | 'refund.failed' | 'refund.canceled' | 'payout.created' | 'payout.processing' | 'payout.paid' | 'payout.failed' | 'payout.canceled' | 'subscription.created' | 'subscription.updated' | 'subscription.past_due' | 'subscription.unpaid' | 'subscription.paused' | 'subscription.resumed' | 'subscription.canceled' | 'invoice.created' | 'invoice.upcoming' | 'invoice.paid' | 'invoice.canceled' | 'invoice.payment_failed' | 'checkout_session.completed' | 'provider_status.changed' | 'account.updated', obligatoire)
   Future<Map<String, dynamic>> triggerEvent({Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'test_helpers/events', params, idempotencyKey);
 
   /// Lister les numéros de test mobile money. GET /api/v1/test_helpers/mobile_money_numbers

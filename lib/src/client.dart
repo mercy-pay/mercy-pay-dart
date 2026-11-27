@@ -65,6 +65,8 @@ class MercyPay {
   late final testHelpers = TestHelpersResource(this);
   late final wallets = WalletsResource(this);
   late final walletTransfers = WalletTransfersResource(this);
+  late final topUps = TopUpsResource(this);
+  late final payoutBatches = PayoutBatchesResource(this);
   late final webhookEndpoints = WebhookEndpointsResource(this);
 
   /// Any call, for an endpoint this version does not know yet. GET and DELETE send [params]

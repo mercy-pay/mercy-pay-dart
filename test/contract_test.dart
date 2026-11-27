@@ -52,6 +52,8 @@ Future<void> _call(dynamic client, String service, String method, List<String> i
     'Wallet' => client.wallets,
     'WalletTransfer' => client.walletTransfers,
     'Payout' => client.payouts,
+    'PayoutBatch' => client.payoutBatches,
+    'TopUp' => client.topUps,
     'PaymentLink' => client.paymentLinks,
     'Plan' => client.plans,
     'Customer' => client.customers,
