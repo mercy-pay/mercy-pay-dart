@@ -52,7 +52,7 @@ class FeesResource extends _Resource {
   /// Paramètres :
   /// - `amount` (int, obligatoire)
   /// - `currency` (String, obligatoire)
-  /// - `payment_method` ('mobile_money' | 'card', obligatoire)
+  /// - `payment_method` ('mobile_money' | 'card' | 'mercy_wallet', obligatoire)
   /// - `country` (String)
   /// - `provider` (String)
   Future<Map<String, dynamic>> quote({Map<String, Object?> params = const {}, String? idempotencyKey}) => _object('POST', 'fees/quote', params, idempotencyKey);
@@ -80,7 +80,7 @@ class CheckoutSessionsResource extends _Resource {
   /// - `success_url` (String)
   /// - `cancel_url` (String)
   /// - `payment_method_types` (List)
-  /// - `preferred_payment_method` ('mobile_money' | 'card')
+  /// - `preferred_payment_method` ('mobile_money' | 'card' | 'mercy_wallet')
   /// - `allowed_countries` (List)
   /// - `ui_mode` ('hosted' | 'embedded')
   /// - `metadata` (Map)
@@ -118,7 +118,7 @@ class PaymentsResource extends _Resource {
   /// Paramètres :
   /// - `amount` (int, obligatoire)
   /// - `currency` (String, obligatoire)
-  /// - `payment_method` ('mobile_money' | 'card')
+  /// - `payment_method` ('mobile_money' | 'card' | 'mercy_wallet')
   /// - `country` (String)
   /// - `provider` (String)
   /// - `phone` (String)

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "API Mercy Pay",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Encaissez par mobile money et par carte, facturez en récurrent et versez vos fonds. Les montants sont des entiers en unités mineures. Chaque réponse porte un en-tête `Request-Id`."
   },
   "servers": [
@@ -480,7 +480,8 @@
                     "type": "string",
                     "enum": [
                       "mobile_money",
-                      "card"
+                      "card",
+                      "mercy_wallet"
                     ]
                   },
                   "country": {
@@ -530,7 +531,8 @@
                           "type": "string",
                           "enum": [
                             "mobile_money",
-                            "card"
+                            "card",
+                            "mercy_wallet"
                           ]
                         },
                         "country": {
@@ -855,7 +857,8 @@
                       "type": "string",
                       "enum": [
                         "mobile_money",
-                        "card"
+                        "card",
+                        "mercy_wallet"
                       ]
                     },
                     "description": "Ne proposer que ces moyens. Par exemple `[\"mobile_money\"]` si vous encaissez déjà la carte ailleurs. Absent : tous les moyens ouverts."
@@ -864,7 +867,8 @@
                     "type": "string",
                     "enum": [
                       "mobile_money",
-                      "card"
+                      "card",
+                      "mercy_wallet"
                     ],
                     "description": "Le moyen sur lequel la page s'ouvre. Votre client peut toujours passer à un autre moyen proposé. Doit faire partie de `payment_method_types` quand vous l'envoyez. Absent : mobile money d'abord."
                   },
@@ -1187,7 +1191,7 @@
         ],
         "operationId": "createPayment",
         "summary": "Encaisser un paiement",
-        "description": "Encaisse sans page hébergée : votre serveur collecte les informations du client et appelle cette route. En mobile money, une demande part sur le téléphone du client. Le résultat arrive par webhook.",
+        "description": "Encaisse sans page hébergée : votre serveur collecte les informations du client et appelle cette route. En mobile money, une demande part sur le téléphone du client. Avec `mercy_wallet`, le client valide dans son application Mercy Wallet, sans frais pour lui : ouvrez ou affichez en QR code `next_action.approval_url`. Le résultat arrive par webhook.",
         "parameters": [
           {
             "$ref": "#/components/parameters/IdempotencyKeyRequired"
@@ -1220,7 +1224,8 @@
                     "description": "Canal, `mobile_money` par défaut",
                     "enum": [
                       "mobile_money",
-                      "card"
+                      "card",
+                      "mercy_wallet"
                     ],
                     "default": "mobile_money"
                   },
@@ -1236,7 +1241,7 @@
                   },
                   "phone": {
                     "type": "string",
-                    "description": "Obligatoire en mobile money. Numéro avec indicatif, par exemple `237680000000`. Les espaces et le `+` sont retirés, un numéro local est complété avec l'indicatif du pays.",
+                    "description": "Obligatoire en mobile money. Numéro avec indicatif, par exemple `237680000000`. Les espaces et le `+` sont retirés, un numéro local est complété avec l'indicatif du pays. Avec `mercy_wallet`, facultatif : la demande part sur le compte Mercy Wallet de ce numéro.",
                     "maxLength": 20
                   },
                   "payer_name": {
@@ -9693,10 +9698,11 @@
         "properties": {
           "type": {
             "type": "string",
-            "description": "`card_payment` : la carte doit encore être saisie et confirmée par votre client, ce que fait le [paiement intégré](/payments/embedded). `redirect` : envoyer le client sur `redirect_url`.",
+            "description": "`card_payment` : la carte doit encore être saisie et confirmée par votre client, ce que fait le [paiement intégré](/payments/embedded). `redirect` : envoyer le client sur `redirect_url`. `wallet_approval` : le client valide dans son application Mercy Wallet, depuis `approval_url`.",
             "enum": [
               "card_payment",
-              "redirect"
+              "redirect",
+              "wallet_approval"
             ]
           },
           "client_secret": {
@@ -9707,6 +9713,16 @@
             "type": "string",
             "description": "`redirect` : page hébergée où le client termine.",
             "format": "uri"
+          },
+          "approval_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "`wallet_approval` : lien de validation. Ouvrez-le sur un téléphone, ou montrez-le en QR code sur un ordinateur. Il ouvre l'application Mercy Wallet, ou le site si elle n'est pas installée."
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "`wallet_approval` : fin de la demande, 15 minutes après sa création. Passé ce délai, le paiement échoue et rien n'est débité."
           }
         }
       },
@@ -9827,7 +9843,8 @@
             "description": "Canal de paiement",
             "enum": [
               "mobile_money",
-              "card"
+              "card",
+              "mercy_wallet"
             ]
           },
           "mobile_money_country": {
@@ -10011,7 +10028,8 @@
               "type": "string",
               "enum": [
                 "mobile_money",
-                "card"
+                "card",
+                "mercy_wallet"
               ]
             },
             "description": "Moyens proposés sur la page de paiement. `null` : tous les moyens ouverts."
@@ -10024,6 +10042,7 @@
             "enum": [
               "mobile_money",
               "card",
+              "mercy_wallet",
               null
             ],
             "description": "Le moyen sur lequel la page s'ouvre, s'il a été choisi à la création."
@@ -10767,7 +10786,8 @@
             "description": "Moyen choisi à l'inscription",
             "enum": [
               "card",
-              "mobile_money"
+              "mobile_money",
+              "mercy_wallet"
             ]
           },
           "customer": {
@@ -10931,7 +10951,8 @@
             "description": "Type",
             "enum": [
               "card",
-              "mobile_money"
+              "mobile_money",
+              "mercy_wallet"
             ]
           },
           "label": {
