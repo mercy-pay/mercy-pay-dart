@@ -83,6 +83,8 @@ Function _method(dynamic resource, String name) {
     'cancel' => resource.cancel,
     'archive' => resource.archive,
     'restore' => resource.restore,
+    'unarchive' => resource.unarchive,
+    'duplicate' => resource.duplicate,
     'payments' => resource.payments,
     'paymentMethods' => resource.paymentMethods,
     'setDefaultPaymentMethod' => resource.setDefaultPaymentMethod,
