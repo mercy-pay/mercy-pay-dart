@@ -7,7 +7,7 @@ import 'package:http/http.dart' as http;
 import 'errors.dart';
 import 'resources.dart';
 
-const version = '0.2.0';
+const version = '0.3.0';
 
 /// The entry point: one client per API key. For your Dart server only: an app never holds
 /// the key (see mercy_pay_flutter).
@@ -65,6 +65,8 @@ class MercyPay {
   late final testHelpers = TestHelpersResource(this);
   late final wallets = WalletsResource(this);
   late final walletTransfers = WalletTransfersResource(this);
+  late final topUps = TopUpsResource(this);
+  late final payoutBatches = PayoutBatchesResource(this);
   late final webhookEndpoints = WebhookEndpointsResource(this);
 
   /// Any call, for an endpoint this version does not know yet. GET and DELETE send [params]

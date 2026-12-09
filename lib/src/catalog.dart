@@ -19,7 +19,7 @@ abstract final class MercyPayCatalog {
     'MOZ': (name: 'Mozambique', currency: 'MZN', providers: {'VODACOM_MOZ': 'M-Pesa'}),
   };
 
-  static const eventTypes = <String>['payment.succeeded', 'payment.failed', 'payment.refunded', 'payment.disputed', 'payment.dispute_closed', 'refund.succeeded', 'refund.failed', 'refund.canceled', 'payout.paid', 'payout.failed', 'payout.canceled', 'subscription.created', 'subscription.updated', 'subscription.past_due', 'subscription.unpaid', 'subscription.paused', 'subscription.resumed', 'subscription.canceled', 'invoice.created', 'invoice.upcoming', 'invoice.paid', 'invoice.canceled', 'invoice.payment_failed', 'checkout_session.completed', 'provider_status.changed', 'account.updated'];
+  static const eventTypes = <String>['payment.succeeded', 'payment.failed', 'payment.refunded', 'payment.disputed', 'payment.dispute_closed', 'refund.succeeded', 'refund.failed', 'refund.canceled', 'payout.created', 'payout.processing', 'payout.paid', 'payout.failed', 'payout.canceled', 'subscription.created', 'subscription.updated', 'subscription.past_due', 'subscription.unpaid', 'subscription.paused', 'subscription.resumed', 'subscription.canceled', 'invoice.created', 'invoice.upcoming', 'invoice.paid', 'invoice.canceled', 'invoice.payment_failed', 'checkout_session.completed', 'provider_status.changed', 'account.updated'];
 
   static const mtnMomoCmr = 'MTN_MOMO_CMR';
   static const orangeCmr = 'ORANGE_CMR';

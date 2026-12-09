@@ -174,6 +174,50 @@
   "operationId": "getPayout"
  },
  {
+  "service": "TopUp",
+  "method": "create",
+  "http": "POST",
+  "path": "top_ups",
+  "ids": [],
+  "operationId": "createTopUp"
+ },
+ {
+  "service": "TopUp",
+  "method": "all",
+  "http": "GET",
+  "path": "top_ups",
+  "ids": [],
+  "operationId": "listTopUps"
+ },
+ {
+  "service": "TopUp",
+  "method": "retrieve",
+  "http": "GET",
+  "path": "top_ups/{}",
+  "ids": [
+   "id"
+  ],
+  "operationId": "getTopUp"
+ },
+ {
+  "service": "PayoutBatch",
+  "method": "create",
+  "http": "POST",
+  "path": "payout_batches",
+  "ids": [],
+  "operationId": "createPayoutBatch"
+ },
+ {
+  "service": "PayoutBatch",
+  "method": "retrieve",
+  "http": "GET",
+  "path": "payout_batches/{}",
+  "ids": [
+   "id"
+  ],
+  "operationId": "getPayoutBatch"
+ },
+ {
   "service": "PaymentLink",
   "method": "create",
   "http": "POST",
@@ -238,6 +282,26 @@
    "id"
   ],
   "operationId": "listPaymentLinkPayments"
+ },
+ {
+  "service": "PaymentLink",
+  "method": "unarchive",
+  "http": "POST",
+  "path": "payment_links/{}/unarchive",
+  "ids": [
+   "id"
+  ],
+  "operationId": "unarchivePaymentLink"
+ },
+ {
+  "service": "PaymentLink",
+  "method": "duplicate",
+  "http": "POST",
+  "path": "payment_links/{}/duplicate",
+  "ids": [
+   "id"
+  ],
+  "operationId": "duplicatePaymentLink"
  },
  {
   "service": "Plan",

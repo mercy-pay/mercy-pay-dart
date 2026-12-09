@@ -40,7 +40,10 @@ for path, methods in spec['paths'].items():
         is_list[d['operationId']] = schema.get('properties', {}).get('object', {}).get('const') == 'list' or schema.get('properties', {}).get('data', {}).get('type') == 'array'
 
 def plural(s):
-    return s if s in ('Account', 'ProviderStatus', 'BillingPortal') else s + 's'
+    if s in ('Account', 'ProviderStatus', 'BillingPortal'):
+        return s
+    # PayoutBatch -> PayoutBatches, as English writes it.
+    return s + ('es' if s.endswith(('ch', 'sh', 's', 'x')) else 's')
 
 def camel(s):
     return s[0].lower() + s[1:]
