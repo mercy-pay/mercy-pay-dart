@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Non publié
+## 0.3.0 (9 décembre 2026)
 
 - Nouveau moyen de paiement `'mercy_wallet'` : sur `payments.create()`, les devis de frais et les sessions de paiement (`payment_method_types`, `preferred_payment_method`). Le client valide dans son application Mercy Wallet, sans frais pour lui.
 - `next_action.type` peut valoir `wallet_approval`, avec `approval_url` (à ouvrir sur le téléphone ou à montrer en QR code) et `expires_at` (15 minutes).
